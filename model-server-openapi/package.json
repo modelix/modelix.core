@@ -4,6 +4,6 @@
   "description": "",
   "author": "",
   "dependencies": {
-    "@redocly/cli": "^2.85.0"
+    "@redocly/cli": "^2.86.0"
   }
 }

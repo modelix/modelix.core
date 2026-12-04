@@ -49,6 +49,9 @@ class ExportFunctionalTest {
             mpsBuild {
                 mpsVersion("2025.1.2")
             }
+            tasks.withType<JavaExec>().configureEach {
+                javaLauncher.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(21)) })
+            }
         """.trimIndent()
 
         projectDir.resolve("build.gradle.kts").writeText("$commonBuildScript\n\n$testCode")

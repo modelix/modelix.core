@@ -47,7 +47,7 @@ class ExportFunctionalTest {
                 id("org.modelix.bulk-model-sync")
             }
             mpsBuild {
-                mpsVersion("2024.1.1")
+                mpsVersion("2025.1.2")
             }
         """.trimIndent()
 

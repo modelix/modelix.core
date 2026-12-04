@@ -35,5 +35,5 @@ metamodel {
 }
 
 dependencies {
-    mps("com.jetbrains:mps:2024.1.1")
+    mps("com.jetbrains:mps:2025.1.2")
 }

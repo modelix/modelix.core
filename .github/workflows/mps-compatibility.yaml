@@ -18,7 +18,6 @@ jobs:
       fail-fast: false
       matrix:
         version:
-          - "2024.1"
           - "2025.1"
 
     steps:

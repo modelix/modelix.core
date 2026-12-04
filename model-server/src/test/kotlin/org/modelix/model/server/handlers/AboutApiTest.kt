@@ -10,6 +10,7 @@ import io.ktor.client.request.accept
 import io.ktor.client.request.get
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
+import io.ktor.http.withCharset
 import io.ktor.serialization.kotlinx.KotlinxSerializationConverter
 import io.ktor.serialization.kotlinx.json.DefaultJson
 import io.ktor.serialization.kotlinx.json.json
@@ -23,6 +24,7 @@ import org.modelix.model.server.installDefaultServerPlugins
 class AboutApiTest {
 
     private val aboutV1ContentType = ContentType.parse("application/x.modelix.about+json;version=1")
+        .withCharset(Charsets.UTF_8)
 
     private fun ApplicationTestBuilder.setupApplication(): HttpClient {
         application {
@@ -63,6 +65,6 @@ class AboutApiTest {
 
         response shouldHaveStatus HttpStatusCode.OK
         response.body<AboutV1>() shouldBe AboutV1(MODELIX_VERSION)
-        response.shouldHaveContentType(ContentType.Application.Json)
+        response.shouldHaveContentType(ContentType.Application.Json.withCharset(Charsets.UTF_8))
     }
 }

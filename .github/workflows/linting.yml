@@ -56,3 +56,4 @@ jobs:
           base: 'model-server-openapi/specifications-before/*.yaml'
           revision: 'model-server-openapi/specifications/*.yaml'
           composed: true
+          allow-external-refs: true

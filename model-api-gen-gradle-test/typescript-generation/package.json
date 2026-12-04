@@ -43,7 +43,7 @@
     "shx": "^0.4.0",
     "ts-jest": "^29.4.15",
     "tslint": "^6.1.0",
-    "typescript": "^5.9.3"
+    "typescript": "^7.0.2"
   },
   "overrides": {
     "@modelix/model-client": "file:../../model-client/build/npmDevPackage/model-client.tgz",

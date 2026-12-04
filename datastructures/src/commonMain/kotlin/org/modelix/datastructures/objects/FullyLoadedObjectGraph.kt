@@ -1,10 +1,10 @@
 package org.modelix.datastructures.objects
 
+import org.modelix.kotlin.utils.JvmSynchronized
 import org.modelix.kotlin.utils.WeakValueMap
 import org.modelix.streams.IStream
 import org.modelix.streams.IStreamExecutor
 import org.modelix.streams.SimpleStreamExecutor
-import kotlin.jvm.Synchronized
 
 /**
  * Covers the uses cases of the model client where versions are not lazily loaded, but fetched as a delta from the
@@ -29,7 +29,7 @@ class FullyLoadedObjectGraph : IObjectGraph, IObjectWriter {
         return dedupeCache.get(hash)
     }
 
-    @Synchronized
+    @JvmSynchronized
     fun <T : IObjectData> loadObjects(
         rootHash: ObjectHash,
         rootDeserializer: IObjectDeserializer<T>,
@@ -66,7 +66,7 @@ class FullyLoadedObjectGraph : IObjectGraph, IObjectWriter {
      * This will be called after receiving objects from the server. Since there is no lazy loading, all referenced
      * objects are expected to exist.
      */
-    @Synchronized
+    @JvmSynchronized
     override fun <T : IObjectData> fromHash(
         hash: ObjectHash,
         deserializer: IObjectDeserializer<T>,
@@ -78,7 +78,7 @@ class FullyLoadedObjectGraph : IObjectGraph, IObjectWriter {
      * Objects are received in serialized form and are provided by calling [loadObjects]. This method is not expected
      * to be called in this use case.
      */
-    @Synchronized
+    @JvmSynchronized
     override fun <T : IObjectData> fromDeserialized(
         hash: ObjectHash,
         data: T,
@@ -89,7 +89,7 @@ class FullyLoadedObjectGraph : IObjectGraph, IObjectWriter {
     /**
      * Called while changes are made locally.
      */
-    @Synchronized
+    @JvmSynchronized
     override fun <T : IObjectData> fromCreated(data: T): ObjectReference<T> {
         return ObjectReferenceImpl(this, data)
     }
@@ -103,7 +103,7 @@ class FullyLoadedObjectGraph : IObjectGraph, IObjectWriter {
      * calls [ObjectReference.write] after the upload. They just need to be indexed before a new version can be
      * constructed from the server's response.
      */
-    @Synchronized
+    @JvmSynchronized
     override fun write(obj: Object<*>) {
         require(obj.graph == this) { "Not part of this graph: $obj" }
         dedupeCache.put(obj.getHash(), obj.ref)

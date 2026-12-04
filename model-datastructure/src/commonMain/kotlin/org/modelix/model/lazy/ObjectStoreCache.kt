@@ -1,9 +1,9 @@
 package org.modelix.model.lazy
 
+import org.modelix.kotlin.utils.JvmSynchronized
 import org.modelix.model.IKeyValueStore
 import org.modelix.model.async.CachingAsyncStore
 import org.modelix.model.async.LegacyKeyValueStoreAsAsyncStore
-import kotlin.jvm.Synchronized
 
 class CacheConfiguration : BulkQueryConfiguration() {
     /**
@@ -28,14 +28,14 @@ fun ObjectStoreCache(keyValueStore: IKeyValueStore, cacheSize: Int = 100_000): I
 class LRUCache<K : Any, V>(val maxSize: Int) {
     private val map: MutableMap<K, V> = LinkedHashMap()
 
-    @Synchronized
+    @JvmSynchronized
     operator fun set(key: K, value: V) {
         map.remove(key)
         map[key] = value
         while (map.size > maxSize) map.remove(map.iterator().next().key)
     }
 
-    @Synchronized
+    @JvmSynchronized
     operator fun get(key: K, updatePosition: Boolean = true): V? {
         return map[key]?.also { value ->
             if (updatePosition) {
@@ -45,12 +45,12 @@ class LRUCache<K : Any, V>(val maxSize: Int) {
         }
     }
 
-    @Synchronized
+    @JvmSynchronized
     fun remove(key: K) {
         map.remove(key)
     }
 
-    @Synchronized
+    @JvmSynchronized
     fun clear() {
         map.clear()
     }

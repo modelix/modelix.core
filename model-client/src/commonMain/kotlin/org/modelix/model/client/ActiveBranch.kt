@@ -1,11 +1,11 @@
 package org.modelix.model.client
 
+import org.modelix.kotlin.utils.JvmSynchronized
 import org.modelix.model.api.IBranch
 import org.modelix.model.api.IBranchListener
 import org.modelix.model.api.ITree
 import org.modelix.model.lazy.CLVersion
 import org.modelix.model.lazy.RepositoryId
-import kotlin.jvm.Synchronized
 
 open class ActiveBranch(val client: IModelClient, val repository: RepositoryId, branchName: String?, user: () -> String) : IIndirectBranch {
     private val logger = mu.KotlinLogging.logger {}
@@ -22,7 +22,7 @@ open class ActiveBranch(val client: IModelClient, val repository: RepositoryId, 
     private var listeners: List<IBranchListener> = ArrayList()
     private var disposed = false
 
-    @get:Synchronized
+    @get:JvmSynchronized
     override val branch: IBranch
         get() {
             if (disposed) throw IllegalStateException("ActiveBranch was disposed")
@@ -50,7 +50,7 @@ open class ActiveBranch(val client: IModelClient, val repository: RepositoryId, 
         listeners = newListeners
     }
 
-    @Synchronized
+    @JvmSynchronized
     fun switchBranch(name: String) {
         if (branchName == name) {
             return

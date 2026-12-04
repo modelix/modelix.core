@@ -23,7 +23,6 @@ import io.ktor.http.HttpStatusCode
 import io.ktor.http.appendPathSegments
 import io.ktor.http.contentType
 import io.ktor.http.takeFrom
-import io.ktor.http.withCharset
 import io.ktor.serialization.kotlinx.KotlinxSerializationConverter
 import io.ktor.serialization.kotlinx.json.DefaultJson
 import io.ktor.serialization.kotlinx.json.json
@@ -227,7 +226,7 @@ class ModelReplicationServerTest {
 
             // Assert
             assertEquals(HttpStatusCode.OK, response.status)
-            response.shouldHaveContentType(ContentType.Application.Json.withCharset(Charsets.UTF_8))
+            response.shouldHaveContentType(ContentType.Application.Json)
             assertEquals(
                 response.body<List<BranchInfo>>(),
                 listOf(
@@ -495,8 +494,7 @@ class ModelReplicationServerTest {
     @Test
     fun `getRepositoryBranch responds with v1 branch if requested`() {
         val repositoryId = RepositoryId("repo1")
-        val branchV1ContentType =
-            ContentType.parse("application/x.modelix.branch+json;version=1").withCharset(Charsets.UTF_8)
+        val branchV1ContentType = ContentType.parse("application/x.modelix.branch+json;version=1")
 
         runWithTestModelServer { _, fixture ->
             @OptIn(RequiresTransaction::class)

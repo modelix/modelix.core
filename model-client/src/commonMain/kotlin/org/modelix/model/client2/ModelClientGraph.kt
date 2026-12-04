@@ -11,6 +11,7 @@ import org.modelix.datastructures.objects.getHashString
 import org.modelix.datastructures.objects.upcast
 import org.modelix.incremental.SLRUMap
 import org.modelix.kotlin.utils.AtomicLong
+import org.modelix.kotlin.utils.JvmSynchronized
 import org.modelix.kotlin.utils.WeakValueMap
 import org.modelix.kotlin.utils.getOrPut
 import org.modelix.kotlin.utils.runBlockingIfJvm
@@ -22,7 +23,6 @@ import org.modelix.streams.IBulkExecutor
 import org.modelix.streams.IStream
 import org.modelix.streams.IStreamExecutor
 import org.modelix.streams.SimpleStreamExecutor
-import kotlin.jvm.Synchronized
 
 data class ModelClientGraphConfig(
     val lazyLoadingEnabled: Boolean = false,
@@ -72,7 +72,7 @@ class ModelClientGraph(
         return "ModelClientGraph[clientId=${client.getClientId()}, repositoryId=$repositoryId, instanceId=$instanceId]"
     }
 
-    @Synchronized
+    @JvmSynchronized
     fun loadVersion(
         rootHash: ObjectHash,
         receivedObjects: Map<ObjectHash, String>,
@@ -117,7 +117,7 @@ class ModelClientGraph(
         return Object(deserialized, ref)
     }
 
-    @Synchronized
+    @JvmSynchronized
     override fun <T : IObjectData> fromHash(
         hash: ObjectHash,
         deserializer: IObjectDeserializer<T>,
@@ -133,7 +133,7 @@ class ModelClientGraph(
         }
     }
 
-    @Synchronized
+    @JvmSynchronized
     override fun <T : IObjectData> fromDeserialized(
         hash: ObjectHash,
         data: T,
@@ -146,7 +146,7 @@ class ModelClientGraph(
         }
     }
 
-    @Synchronized
+    @JvmSynchronized
     override fun <T : IObjectData> fromCreated(data: T): ObjectReference<T> {
         // Caching happens later in [write].
         // This reference state exists to avoid hash computations so we shouldn't add it to the cache yet.
@@ -181,7 +181,7 @@ class ModelClientGraph(
         return dataDedupeCache.getOrPut(hash) { deserializer.deserialize(serialized, this) }.upcast()
     }
 
-    @Synchronized
+    @JvmSynchronized
     override fun <T : IObjectData> request(ref: ObjectReference<T>): IStream.One<T> {
         findData(ref)?.let { IStream.of(it) }?.let { return it }
         if (!config.lazyLoadingEnabled) throw LazyLoadingDisabledException(ref.getHashString())

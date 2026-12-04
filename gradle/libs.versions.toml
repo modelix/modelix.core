@@ -18,17 +18,17 @@ node = {id = "com.github.node-gradle.node", version = "7.1.0"}
 detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
 npm-publish = { id = "dev.petuska.npm.publish", version = "3.5.3" }
 test-logger = { id = "com.adarshr.test-logger", version = "4.0.0" }
-shadow = { id = "com.gradleup.shadow", version = "9.4.3" }
+shadow = { id = "com.gradleup.shadow", version = "9.6.1" }
 openapi-generator = {id = "org.openapi.generator", version.ref = "openapi"}
 kotlinx-kover = { id = "org.jetbrains.kotlinx.kover", version = "0.9.11" }
-docker-compose = { id = "com.avast.gradle.docker-compose" , version = "0.17.12" }
-jib = { id = "com.google.cloud.tools.jib", version = "3.5.3" }
+docker-compose = { id = "com.avast.gradle.docker-compose" , version = "0.17.21" }
+jib = { id = "com.google.cloud.tools.jib", version = "3.5.4" }
 
 [versions]
-kotlin = "2.3.21"
+kotlin = "2.4.21"
 kotlinCoroutines="1.10.2"
 ktor="3.2.3"
-kotlinSerialization="1.9.0"
+kotlinSerialization="1.13.0"
 ignite="2.18.0"
 apacheCxf="3.6.13"
 node="24.21.0"
@@ -55,7 +55,7 @@ kotlin-logging = { group = "io.github.microutils", name = "kotlin-logging", vers
 kotlin-datetime = { group = "org.jetbrains.kotlinx", name = "kotlinx-datetime", version = "0.6.2" }
 kotlin-html = { group = "org.jetbrains.kotlinx", name = "kotlinx-html", version = "0.12.0" }
 kotlin-collections-immutable = { group = "org.jetbrains.kotlinx", name = "kotlinx-collections-immutable", version = "0.5.2" }
-kotlinJs = { module = "org.jetbrains.kotlin-wrappers:kotlin-js", version = "2025.12.6" }
+kotlinJs = { module = "org.jetbrains.kotlin-wrappers:kotlin-js", version = "2026.11.5" }
 kotlin-gradlePlugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
 
 kotlin-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "kotlinCoroutines" }
@@ -109,7 +109,7 @@ modelix-build-tools-lib = { group = "org.modelix.mps", name = "build-tools-lib",
 kotlinpoet = { group = "com.squareup", name = "kotlinpoet", version = "2.4.0" }
 vavr = { group = "io.vavr", name = "vavr", version = "1.1.0" }
 apache-commons-lang = { group = "org.apache.commons", name = "commons-lang3", version = "3.22.0" }
-apache-commons-io = { group = "commons-io", name = "commons-io", version = "2.21.0" }
+apache-commons-io = { group = "commons-io", name = "commons-io", version = "2.22.0" }
 apache-commons-collections = { group = "org.apache.commons", name = "commons-collections4", version = "4.6.0" }
 trove4j = { group = "net.sf.trove4j", name = "core", version = "3.1.0" }
 
@@ -118,7 +118,7 @@ ignite-spring = { group = "org.apache.ignite", name = "ignite-spring", version.r
 ignite-indexing = { group = "org.apache.ignite", name = "ignite-indexing", version.ref = "ignite" }
 
 logback-classic = { group = "ch.qos.logback", name = "logback-classic", version = "1.6.8" }
-postgresql = { group = "org.postgresql", name = "postgresql", version = "42.7.14" }
+postgresql = { group = "org.postgresql", name = "postgresql", version = "42.7.15" }
 jcommander = { group = "com.beust", name = "jcommander", version = "1.82" }
 junit = { group = "junit", name = "junit", version = "4.13.2" }
 xmlunit-core = { group = "org.xmlunit", name = "xmlunit-core", version.ref="xmlunit"}

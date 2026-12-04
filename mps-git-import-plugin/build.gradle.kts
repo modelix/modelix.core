@@ -44,7 +44,7 @@ tasks {
         dependsOn(":model-server:jibDockerBuild")
         jvmArgs("-Dmodelix.model.server.image=modelix/model-server:$version")
         onlyIf {
-            mpsMajorVersion == "2024.1"
+            mpsMajorVersion == "2025.1"
         }
         jvmArgs("-Xmx1000m")
     }

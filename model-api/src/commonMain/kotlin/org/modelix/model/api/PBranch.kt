@@ -2,7 +2,7 @@ package org.modelix.model.api
 
 import org.modelix.kotlin.utils.ContextValue
 import org.modelix.model.area.PArea
-import kotlin.jvm.Volatile
+import kotlin.concurrent.Volatile
 
 class PBranch constructor(@field:Volatile private var tree: ITree, private val idGenerator: IIdGenerator) : IBranch {
     private val logger = mu.KotlinLogging.logger {}

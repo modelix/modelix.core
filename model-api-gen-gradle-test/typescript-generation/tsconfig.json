@@ -28,7 +28,6 @@
     "outDir": "dist",
     "declarationDir": "dist",
     "noUnusedLocals": false,
-    "importsNotUsedAsValues": "remove",
     "module": "CommonJS",
     "resolveJsonModule": false,
     "target": "ES2020"

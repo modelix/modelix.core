@@ -1,0 +1,39 @@
+name: Pull model-server base image
+description: >-
+  Pulls the base image of the model-server container with Docker and returns Gradle options that make
+  `:model-server:jibDockerBuild` take it from the Docker daemon instead of the registry.
+  Jib downloads base image layers without retrying, so a single interrupted download fails the build.
+  Docker retries every layer download.
+  Only for jobs that build the image for tests: `docker://` yields an image for the runner's platform only,
+  so release builds (skaffold, multi-platform) must keep pulling from the registry.
+outputs:
+  gradle-opts:
+    description: Value for GRADLE_OPTS that sets the jib base image to the pulled image in the Docker daemon.
+    value: ${{ steps.pull.outputs.gradle-opts }}
+runs:
+  using: composite
+  steps:
+    - id: pull
+      shell: bash
+      run: |
+        set -euo pipefail
+        # The image reference is maintained in the jib configuration of model-server only.
+        build_file=model-server/build.gradle.kts
+        mapfile -t images < <(sed -n 's/^ *from\.image = "\(.*\)"$/\1/p' "$build_file")
+        if [[ ${#images[@]} -ne 1 ]]; then
+          echo "::error file=$build_file::Expected exactly one 'from.image = \"...\"' line, found ${#images[@]}."
+          exit 1
+        fi
+        image=${images[0]}
+        # Docker retries each layer download itself; the outer loop also covers failed manifest
+        # requests, such as transient 401 responses from the registry.
+        for attempt in 1 2 3; do
+          if docker pull "$image"; then
+            echo "gradle-opts=${GRADLE_OPTS:-} -Djib.from.image=docker://$image" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "::warning::docker pull $image failed (attempt $attempt of 3)"
+          if [[ $attempt -lt 3 ]]; then sleep $((attempt * 15)); fi
+        done
+        echo "::error::Could not pull $image"
+        exit 1

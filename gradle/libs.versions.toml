@@ -28,7 +28,7 @@ cyclonedx = { id = "org.cyclonedx.bom", version = "3.6.1" }
 [versions]
 kotlin = "2.4.21"
 kotlinCoroutines="1.10.2"
-ktor="3.2.3"
+ktor="3.6.2"
 kotlinSerialization="1.13.0"
 ignite="2.18.0"
 apacheCxf="3.6.14"

@@ -42,7 +42,7 @@ kotest = "6.2.7"
 reaktive = "2.2.0"
 testcontainers = "1.21.4"
 keycloak = "26.0.8"
-arrow = "2.3.0.1"
+arrow = "2.4.0"
 
 [libraries]
 

@@ -14,7 +14,7 @@ dependencies {
     implementation(libs.modelix.mpsApi)
     implementation(libs.kotlin.logging)
     implementation(libs.kotlin.datetime)
-    implementation("org.eclipse.jgit:org.eclipse.jgit:7.8.1.202611041320-r")
+    implementation("org.eclipse.jgit:org.eclipse.jgit:8.0.0.202612020050-r")
     api("com.github.ajalt.clikt:clikt:5.2.1")
 
     compileOnly(

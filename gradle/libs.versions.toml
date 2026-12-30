@@ -101,8 +101,8 @@ kotest-assertions-ktor = { group = "io.kotest.extensions", name = "kotest-assert
 
 guava = { group = "com.google.guava", name = "guava", version = "33.8.0-jre" }
 org-json = { group = "org.json", name = "json", version = "20260814" }
-google-oauth-client = { group = "com.google.oauth-client", name = "google-oauth-client", version = "1.39.0" }
-google-oauth-clientjetty = { group = "com.google.oauth-client", name = "google-oauth-client-jetty", version = "1.39.0" }
+google-oauth-client = { group = "com.google.oauth-client", name = "google-oauth-client", version = "1.40.0" }
+google-oauth-clientjetty = { group = "com.google.oauth-client", name = "google-oauth-client-jetty", version = "1.40.0" }
 
 modelix-incremental = { group = "org.modelix", name = "incremental", version = "0.3.4" }
 modelix-build-tools-lib = { group = "org.modelix.mps", name = "build-tools-lib", version.ref = "modelixBuildtools" }
